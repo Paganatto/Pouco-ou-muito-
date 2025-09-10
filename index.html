@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Você me ama?</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    background: #fff0f5;
+    font-family: Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+    max-width: 400px;
+    width: 90vw;
+    text-align: center;
+  }
+  h1 {
+    color: #d63384;
+    margin-bottom: 30px;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+    min-width: 100px;
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s ease;
+  }
+  button:active {
+    transform: scale(0.95);
+  }
+  #btn-muito {
+    background-color: forestgreen;
+    z-index: 10;
+  }
+  #btn-pouco {
+    background-color: crimson;
+  }
+  #btn-pouco.fugindo {
+    position: absolute;
+  }
+  #romantic {
+    display: none;
+  }
+  #romantic p {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 20px;
+    white-space: pre-line;
+  }
+  #romantic img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.6rem; }
+    button { font-size: 16px; padding: 10px 20px; min-width: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="container">
+  <div id="question">
+    <h1>Você me ama muito ou pouco? 💖</h1>
+    <div class="buttons">
+      <button id="btn-muito" type="button">Muito</button>
+      <button id="btn-pouco" type="button">Pouco</button>
+    </div>
+  </div>
+
+  <div id="romantic">
+    <h1>Eu sei meu amor 💘</h1>
+    <p>Você é a melhor pessoa do mundo, e eu sei que escolhi a pessoa certa.<br>
+       Obrigado por me amar, você faz meu mundo mais bonito!</p>
+    <img src="https://imgur.com/a/8Zj64YZ" alt="Nossa foto juntinhos 🥰" />
+  </div>
+</div>
+
+<script>
+  const btnPouco = document.getElementById('btn-pouco');
+  const btnMuito = document.getElementById('btn-muito');
+  const questionDiv = document.getElementById('question');
+  const romanticDiv = document.getElementById('romantic');
+  const container = document.getElementById('container');
+
+  // Faz o botão "Pouco" fugir quando o mouse entrar ou quando tocar no iPhone
+  function fugir() {
+    const containerRect = container.getBoundingClientRect();
+    const btnWidth = btnPouco.offsetWidth;
+    const btnHeight = btnPouco.offsetHeight;
+
+    // Gera posições aleatórias dentro do container (considerando o tamanho do botão)
+    const maxX = containerRect.width - btnWidth;
+    const maxY = containerRect.height - btnHeight;
+
+    const randX = Math.random() * maxX;
+    const randY = Math.random() * maxY;
+
+    // Aplica a posição com translate e posição absoluta
+    btnPouco.style.position = 'absolute';
+    btnPouco.style.left = randX + 'px';
+    btnPouco.style.top = randY + 'px';
+  }
+
+  btnPouco.addEventListener('mouseenter', fugir);
+  btnPouco.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    fugir();
+  });
+
+  // Quando clicar no botão "Muito", esconde a pergunta e mostra a mensagem romântica
+  btnMuito.addEventListener('click', () => {
+    questionDiv.style.display = 'none';
+    romanticDiv.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
